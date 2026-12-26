@@ -1,0 +1,28 @@
+{
+  "name": "learn-mcp-step-04",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "typecheck": "cf workers types && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.32",
+    "@better-auth/mcp": "^1.7.32",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.38.1",
+    "better-auth": "^1.7.32",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "latest",
+    "@types/node": "latest",
+    "cf": "^1.0.0",
+    "typescript": "^7.0.0",
+    "vitest": "latest",
+    "@cloudflare/workers-types": "^5.20261217.1"
+  }
+}
