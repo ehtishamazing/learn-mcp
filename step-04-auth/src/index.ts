@@ -323,15 +323,15 @@ function signInPage() {
 
 function consentPage(url: URL) {
   const scope = url.searchParams.get("scope") ?? "";
-  const code = url.searchParams.get("code") ?? "";
+  const oauthQuery = url.search.slice(1);
   return page("Allow access?", `
     <h1>Allow access?</h1>
     <p>An AI app wants to use your Stockroom notes. Requested scopes: <b>${scope.replace(/[<>&"]/g, "")}</b></p>
     <p><button id="yes">Allow</button> <button id="no">Deny</button></p><p id="err" style="color:#b00"></p>
     <script>
-      const code = ${JSON.stringify(code)};
+      const oauth_query = ${JSON.stringify(oauthQuery)};
       async function answer(accept) {
-        const r = await fetch("/api/auth/oauth2/consent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accept, code }) });
+        const r = await fetch("/api/auth/oauth2/consent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accept, oauth_query }) });
         const d = await r.json().catch(() => ({}));
         if (d.redirectURI || d.redirect_uri || d.url) location.href = d.redirectURI || d.redirect_uri || d.url;
         else document.getElementById("err").textContent = d.message || "Consent failed";

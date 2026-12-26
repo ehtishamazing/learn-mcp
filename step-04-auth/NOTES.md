@@ -1,4 +1,4 @@
-Live MCP URL: https://learn-mcp-step-04.ehtishamazing.workers.dev/mcp (not deployed yet, see blocker below)
+Live MCP URL: https://learn-mcp-step-04.ehtishamazing.workers.dev/mcp
 
 # Step 04 Notes
 
@@ -35,21 +35,27 @@ against the IdP keys, issuer, audience and expiry, map subject/email to a
 user and company, then issue its own token. No free test IdP account was
 created for this step.
 
-Verified so far: TypeScript typecheck passes, isolation/role unit tests
-pass (test/isolation.test.ts, 3 tests), esbuild bundle builds, auth schema
-SQL generated from the exact plugin set. Live OAuth flow not yet verified.
+Deployed 26 December 2026 on the Cloudflare free tier: D1
+learn-mcp-step-04-auth created, migrations/0001_auth.sql applied (15 auth
+tables), BETTER_AUTH_SECRET set as a Worker secret (value never committed),
+Worker learn-mcp-step-04 deployed with KV + D1 bindings. Bundling note:
+esbuild output failed Cloudflare startup validation (zod class init order);
+rolldown with codeSplitting disabled produced the working bundle.
 
-BLOCKER (deploy): the Cloudflare API token (panaversity-mcp-deploy, Edit
-Cloudflare Workers template) has no D1 permission: D1 list/create return
-401 Authentication error. KV namespace was created fine. Fix, one minute:
-Cloudflare dashboard, My Profile, API Tokens, edit panaversity-mcp-deploy,
-add permission Account > D1 > Edit, save. Then: create D1
-learn-mcp-step-04-auth, apply migrations/0001_auth.sql, set
-BETTER_AUTH_SECRET as a Worker secret, deploy learn-mcp-step-04 with KV +
-D1 bindings, verify 401/discovery/sign-in, screenshots, tag step-04-done.
+Verified live against the deployed URL: /mcp without a token returns 401
+with WWW-Authenticate pointing at /.well-known/oauth-protected-resource/mcp;
+that document names the resource and authorization server; authorization
+server metadata lists authorize, token, jwks and registration endpoints;
+unauthenticated authorize redirects to /sign-in and resumes to /consent
+after sign-up; a test account signed up, a client registered by Dynamic
+Client Registration, consent was granted, an access token was issued, and
+tools/list, create_note, list_notes and admin-only list_company_members
+all returned 200 with the test user as admin of their personal company.
+Test notes belong to the test account only. TypeScript typecheck and the
+isolation/role unit tests (test/isolation.test.ts, 3 tests) also pass.
 
 Screenshots: TODO claude.png and chatgpt.png showing signing in and using
-own notes in Claude and ChatGPT, after deploy.
+own notes in Claude and ChatGPT.
 Defence video: TODO link (script ready, steps 1 to 4).
 
 ## Reflection
