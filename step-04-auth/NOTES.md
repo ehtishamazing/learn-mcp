@@ -54,10 +54,16 @@ all returned 200 with the test user as admin of their personal company.
 Test notes belong to the test account only. TypeScript typecheck and the
 isolation/role unit tests (test/isolation.test.ts, 3 tests) also pass.
 
-Screenshots: TODO claude.png and chatgpt.png showing signing in and using
-own notes in Claude and ChatGPT.
+Screenshots: claude.png and chatgpt.png added 30 December 2026. Both show
+the Step04 connector saving the note "Step 04 sign-in works" (tag general),
+listing my notes, and listing company members after sign-in and consent.
 Defence video: TODO link (script ready, steps 1 to 4).
 
 ## Reflection
 
-TODO (Ehtisham, in your own words): what I learned, what was hard and how I got past it, what I will learn next on my own.
+I learned that auth is not just a login screen. The client has to register,
+I sign in, I allow consent, and only then do the tools work with my own
+notes. The hard part was understanding why a connector can be added but
+still do nothing until consent is done. Seeing create_note, list_notes and
+list_company_members work in both Claude and ChatGPT made it click. Next I
+want to understand tokens and roles better, especially admin-only tools.

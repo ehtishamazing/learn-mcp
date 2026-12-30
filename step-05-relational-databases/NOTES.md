@@ -36,9 +36,16 @@ erDiagram
   products ||--o{ order_items : "sold in"
 ```
 
-Screenshots: TODO claude.png and chatgpt.png (schema explanation plus a
-business question).
+Screenshots: claude.png added 30 December 2026, showing describe_schema
+and answer_business_question (best_customers) results. chatgpt.png was
+captured the same day but the ChatGPT answer area rendered blank in the
+capture, so it does not yet prove the tool results and needs a retake
+before this step is tagged done.
 
 ## Reflection
-TODO (Ehtisham, in your own words): what I learned, what was hard and how I
-got past it, what I will learn next on my own.
+I learned why one big sales sheet breaks. Ali Khan ending up in two cities
+is a small example, but it shows the real problem. Splitting customers,
+products, orders and order items makes each fact live in one place. The
+hard part was keys, especially composite keys with org_id. Next I need to
+move this from D1 to Neon Postgres properly and wire the step 04 sign-in
+back in.
